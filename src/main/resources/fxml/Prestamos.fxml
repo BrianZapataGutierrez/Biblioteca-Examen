@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.duoc.biblioteca.controller.PrestamosController"
+      spacing="18"
+      prefWidth="1050"
+      prefHeight="650"
+      style="-fx-padding: 25;">
+
+    <Label text="Gestión de Préstamos"
+           style="-fx-font-size: 28px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #182d50;"/>
+
+    <Label text="Administra los préstamos de libros de la biblioteca"
+           style="-fx-font-size: 14px;
+                  -fx-text-fill: #64748b;"/>
+
+    <VBox spacing="15"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 12;
+                 -fx-padding: 20;">
+
+        <Label text="Información del préstamo"
+               style="-fx-font-size: 18px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #182d50;"/>
+
+        <GridPane hgap="25" vgap="15">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="140"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="ID Socio:"
+                   GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+
+            <ComboBox fx:id="cmbSocio"
+                      promptText="Selecciona un socio"
+                      maxWidth="Infinity"
+                      GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="ID Libro:"
+                   GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+
+            <ComboBox fx:id="cmbLibro"
+                      promptText="Selecciona un libro"
+                      maxWidth="Infinity"
+                      GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Fecha Préstamo:"
+                   GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+            <DatePicker fx:id="fechaPrestamo"
+                        disable="true"
+                        maxWidth="Infinity"
+                        GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Fecha Devolución:"
+                   GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+            <DatePicker fx:id="fechaDevolucion"
+                        maxWidth="Infinity"
+                        GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <Label text="Tipo de socio:"
+                   GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+
+            <ComboBox fx:id="cmbTipoSocio"
+                      maxWidth="Infinity"
+                      GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Precio base ($):"
+                   GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+
+            <TextField fx:id="txtPrecioBase"
+                       promptText="Ejemplo: 10000"
+                       maxWidth="Infinity"
+                       GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+            <Label text="Descuento:"
+                   GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+
+            <Label fx:id="lblDescuento"
+                   text="—"
+                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Total a pagar:"
+                   GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+
+            <Label fx:id="lblTotalArriendo"
+                   text="—"
+                   style="-fx-font-size: 18px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #182d50;"
+                   GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+        </GridPane>
+    </VBox>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button text="Agregar préstamo"
+                onAction="#agregar"
+                styleClass="button, btn-agregar"/>
+
+        <Button text="Modificar"
+                onAction="#modificar"
+                styleClass="button, btn-modificar"/>
+
+        <Button text="Eliminar"
+                onAction="#eliminar"
+                styleClass="button, btn-eliminar"/>
+
+        <Button text="Actualizar"
+                onAction="#actualizar"
+                styleClass="button, btn-actualizar"/>
+    </HBox>
+
+    <Label text="Registro de préstamos"
+           style="-fx-font-size: 20px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #182d50;"/>
+
+    <TableView fx:id="tablaPrestamos"
+               VBox.vgrow="ALWAYS"
+               prefHeight="350">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="65"/>
+            <TableColumn fx:id="colSocio" text="ID Socio" prefWidth="110"/>
+            <TableColumn fx:id="colLibro" text="ID Libro" prefWidth="110"/>
+            <TableColumn fx:id="colPrestamo" text="Fecha Préstamo" prefWidth="210"/>
+            <TableColumn fx:id="colDevolucion" text="Fecha Devolución" prefWidth="210"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="150"/>
+        </columns>
+    </TableView>
+</VBox>

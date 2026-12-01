@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.duoc.biblioteca.controller.SociosController"
+      spacing="18"
+      prefWidth="1050"
+      prefHeight="650"
+      style="-fx-padding: 25;">
+
+    <Label text="Gestión de Socios"
+           style="-fx-font-size: 28px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #182d50;"/>
+
+    <Label text="Administra los socios registrados en la biblioteca"
+           style="-fx-font-size: 14px;
+                  -fx-text-fill: #64748b;"/>
+
+    <VBox spacing="15"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 12;
+                 -fx-padding: 20;">
+
+        <Label text="Información del socio"
+               style="-fx-font-size: 18px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #182d50;"/>
+
+        <GridPane hgap="25" vgap="15">
+            <columnConstraints>
+                <ColumnConstraints minWidth="100"/>
+                <ColumnConstraints minWidth="180" hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="80"/>
+                <ColumnConstraints minWidth="180" hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Nombre:"
+                   GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+
+            <TextField fx:id="txtNombre"
+                       promptText="Nombre completo"
+                       maxWidth="Infinity"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="RUT:"
+                   GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+
+            <TextField fx:id="txtRut"
+                       promptText="12345678-9"
+                       maxWidth="Infinity"
+                       GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Teléfono:"
+                   GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+            <TextField fx:id="txtTelefono"
+                       promptText="+56912345678"
+                       maxWidth="Infinity"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Correo:"
+                   GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+            <TextField fx:id="txtCorreo"
+                       promptText="correo@ejemplo.com"
+                       maxWidth="Infinity"
+                       GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <Label text="Dirección:"
+                   GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+
+            <TextField fx:id="txtDireccion"
+                       promptText="Dirección del socio"
+                       maxWidth="Infinity"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"
+                       GridPane.columnSpan="3"/>
+
+            <Label text="Tipo de socio:"
+                   GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+
+            <ComboBox fx:id="cmbTipoSocio"
+                      maxWidth="Infinity"
+                      GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button text="Agregar socio"
+                onAction="#agregar"
+                styleClass="button, btn-agregar"/>
+
+        <Button text="Modificar"
+                onAction="#modificar"
+                styleClass="button, btn-modificar"/>
+
+        <Button text="Eliminar"
+                onAction="#eliminar"
+                styleClass="button, btn-eliminar"/>
+
+        <Button text="Actualizar"
+                onAction="#actualizar"
+                styleClass="button, btn-actualizar"/>
+    </HBox>
+
+    <Label text="Registro de socios"
+           style="-fx-font-size: 20px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #182d50;"/>
+
+    <TableView fx:id="tablaSocios"
+               VBox.vgrow="ALWAYS"
+               prefHeight="350">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="180"/>
+            <TableColumn fx:id="colTipoSocio" text="Tipo de socio" prefWidth="130"/>
+            <TableColumn fx:id="colRut" text="RUT" prefWidth="120"/>
+            <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="140"/>
+            <TableColumn fx:id="colCorreo" text="Correo" prefWidth="210"/>
+            <TableColumn fx:id="colDireccion" text="Dirección" prefWidth="200"/>
+            <TableColumn fx:id="colFecha" text="Fecha Registro" prefWidth="170"/>
+        </columns>
+    </TableView>
+</VBox>

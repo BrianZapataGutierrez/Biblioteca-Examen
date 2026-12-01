@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.duoc.biblioteca.controller.LibroController"
+      spacing="18"
+      prefWidth="1050"
+      prefHeight="650"
+      style="-fx-padding: 25;">
+
+    <Label text="Gestión de Libros"
+           styleClass="titulo-principal"/>
+
+    <Label text="Administra los libros disponibles en la biblioteca"
+           styleClass="subtitulo"/>
+
+    <VBox spacing="15"
+          style="-fx-background-color: #fffcf8;
+                 -fx-background-radius: 12;
+                 -fx-padding: 20;">
+
+        <Label text="Información del libro"
+               style="-fx-font-size: 18px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #543a2d;"/>
+
+        <GridPane hgap="25" vgap="15">
+            <columnConstraints>
+                <ColumnConstraints minWidth="80"/>
+                <ColumnConstraints minWidth="180" hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="80"/>
+                <ColumnConstraints minWidth="180" hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Título:"
+                   GridPane.rowIndex="0"
+                   GridPane.columnIndex="0"/>
+
+            <TextField fx:id="txtTitulo"
+                       promptText="Ingrese el título"
+                       maxWidth="Infinity"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="1"/>
+
+            <Label text="Autor:"
+                   GridPane.rowIndex="0"
+                   GridPane.columnIndex="2"/>
+
+            <TextField fx:id="txtAutor"
+                       promptText="Ingrese el autor"
+                       maxWidth="Infinity"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="3"/>
+
+            <Label text="ISBN:"
+                   GridPane.rowIndex="1"
+                   GridPane.columnIndex="0"/>
+
+            <ComboBox fx:id="cmbISBN"
+                      editable="true"
+                      promptText="Selecciona o escribe un ISBN"
+                      maxWidth="Infinity"
+                      GridPane.rowIndex="1"
+                      GridPane.columnIndex="1"/>
+
+            <Label text="Categoría:"
+                   GridPane.rowIndex="1"
+                   GridPane.columnIndex="2"/>
+
+            <TextField fx:id="txtCategoria"
+                       promptText="Categoría del libro"
+                       maxWidth="Infinity"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="3"/>
+
+            <Label text="Stock:"
+                   GridPane.rowIndex="2"
+                   GridPane.columnIndex="0"/>
+
+            <TextField fx:id="txtStock"
+                       promptText="Cantidad disponible"
+                       maxWidth="Infinity"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button text="Agregar libro"
+                onAction="#agregar"
+                styleClass="button, btn-agregar"/>
+
+        <Button text="Modificar"
+                onAction="#modificar"
+                styleClass="button, btn-modificar"/>
+
+        <Button text="Eliminar"
+                onAction="#eliminar"
+                styleClass="button, btn-eliminar"/>
+
+        <Button text="Actualizar"
+                onAction="#actualizar"
+                styleClass="button, btn-actualizar"/>
+    </HBox>
+
+    <Label text="Catálogo de libros"
+           style="-fx-font-size: 20px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #543a2d;"/>
+
+    <TableView fx:id="tablaLibros"
+               VBox.vgrow="ALWAYS"
+               prefHeight="350">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+            <TableColumn fx:id="colTitulo" text="Título" prefWidth="250"/>
+            <TableColumn fx:id="colAutor" text="Autor" prefWidth="210"/>
+            <TableColumn fx:id="colISBN" text="ISBN" prefWidth="160"/>
+            <TableColumn fx:id="colCategoria" text="Categoría" prefWidth="160"/>
+            <TableColumn fx:id="colStock" text="Stock" prefWidth="85"/>
+        </columns>
+    </TableView>
+</VBox>
